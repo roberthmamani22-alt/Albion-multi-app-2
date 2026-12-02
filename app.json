@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Albion MultiApp",
+    "slug": "albion-multiapp-2",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "android": {"package": "com.albionmultiapp", "versionCode": 2},
+    "ios": {"supportsTablet": false},
+    "extra": {"marketServer": "americas"}
+  }
+}
