@@ -1,39 +1,31 @@
-# Albion MultiApp 2.0 — starter reconstruction
+# Albion MultiApp — reconstrucción editable
 
-New Expo + React Native + TypeScript project. Target server: Americas (West). All tools are free; there is no purchase or subscription module.
+Reconstrucción limpia basada en el análisis del APK original 1.1.9. No es el código fuente original recuperado ni una réplica completa todavía.
 
-## Current working foundation
-- Offline production-return calculator (LPB -> return rate).
-- Refining bonus-city presets and optional Focus bonus.
-- Generic crafting profit calculator with material return, station cost, tax and setup fee.
-- Transport/arbitrage profit and ROI calculator.
-- On-demand market price lookup using Albion Online Data Project Americas API.
-- Dark, mobile-first UI and tabs.
+## Requisitos
+- Node.js 20 LTS
+- npm
 
-## Run
-
+## Desarrollo
 ```bash
 npm install
 npx expo start
 ```
 
-For Android build, configure EAS or local Android tooling and run `npx expo run:android`.
+## APK local de prueba
+```bash
+npx expo prebuild --platform android
+cd android
+./gradlew assembleRelease
+```
 
-## Important accuracy notes
-- Missing market prices are not treated as zero.
-- Community market data is player-submitted and can be incomplete or stale.
-- The crafting screen currently uses a generic material line, not a complete recipe database. Do not use it as an authoritative profit quote until item recipes, returnable inputs, city/category bonuses, station nutrition/fees, item value, taxes and daily bonuses are populated from a versioned game-data source.
-- The initial refining city presets follow the commonly documented royal-city refining specialties: wood/Fort Sterling, fiber/Lymhurst, stone/Bridgewatch, hide/Martlock, ore/Thetford. Hideouts/islands require user-entered bonus values.
-- API calls are on demand to avoid excessive requests and respect rate limits. Cache and backoff should be added before public release.
+El APK Release se genera en `android/app/build/outputs/apk/release/`.
 
-## Planned modules
-1. Versioned item/recipe dataset and full item search.
-2. Multi-material refining and crafting bill of materials.
-3. City-to-city market comparison, buy/sell order selection, history charts.
-4. Black Market comparison and transport route planner.
-5. Focus efficiency and specialization profiles.
-6. Inventory, saved calculations, watchlists and price alerts.
-7. Import/export and Spanish/English/Portuguese localization.
+## Configuración
+- Android package: `com.albionmultiapp`
+- Servidor inicial: Americas
+- Calculadoras: locales/offline
+- Precios: Albion Online Data Project, sujetos a disponibilidad y antigüedad de los datos.
 
-## APK reconstruction notes
-The supplied APK is Expo-based (`assets/app.config` reports Expo, package `com.albionmultiapp`, version 1.1.9) and contains a Hermes Android bundle. This is compiled application code, not the original editable project. This repository is a clean rebuild, not a recovered copy of the lost source. Original assets and screens still need extraction/review before claiming feature parity.
+## Importante
+El catálogo de `src/data/recovery-catalog.ts` contiene rutas detectadas en el bundle del APK original. Una ruta detectada no implica que su lógica o backend estén recuperados. Consulta `docs/RECOVERY_STATUS.md` para el alcance real.
